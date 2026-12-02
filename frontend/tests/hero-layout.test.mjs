@@ -38,6 +38,12 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
   assert.match(hero, /lg:text-\[clamp\(3rem,5vw,4rem\)\]/);
 });
 
+test("desktop hero uses content height and compact spacing", () => {
+  assert.match(hero, /min-h-screen w-full overflow-hidden bg-white lg:min-h-0/);
+  assert.match(hero, /lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-12 lg:pt-24/);
+  assert.match(hero, /animate-fade-up delay-500 lg:hidden/);
+});
+
 test("orbit and satellite tap targets fit at representative viewport widths", () => {
   for (const viewport of [
     280, 320, 360, 375, 390, 414, 480, 540, 640, 768, 1024, 1280, 1440, 1920,

@@ -90,7 +90,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-white"
+      className="relative min-h-screen w-full overflow-hidden bg-white lg:min-h-0"
     >
       {/* ─── Modern animated gradient mesh background ─── */}
       <div className="absolute inset-0 -z-10 bg-white">
@@ -120,7 +120,7 @@ export default function Hero() {
       {/* The orbit shares the headline row on phones. Below it, the
           subtitle and actions span both columns for comfortable reading.
           From sm up, the complete copy sits beside the orbit. */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:gap-y-6 lg:px-8 lg:pt-28 xl:gap-x-8 xl:pt-32">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-12 lg:pt-24 xl:gap-x-8">
         {/* ─── Column 1 · row 1: eyebrow + headline ─── */}
         <div className="relative z-10 min-w-0 col-start-1 row-start-1">
           <div className="inline-flex animate-fade-up items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-khang-red sm:gap-3 sm:rounded-full sm:border sm:border-emerald-200 sm:bg-white/70 sm:px-5 sm:py-2 sm:text-[16px] sm:tracking-eyebrow sm:shadow-sm sm:backdrop-blur-md lg:text-[14px]">
@@ -526,7 +526,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll cue */}
-      <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 animate-fade-up delay-500">
+      <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 animate-fade-up delay-500 lg:hidden">
         <a
           href="#menu"
           className="flex flex-col items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-khang-ink/50 transition hover:text-khang-red"
