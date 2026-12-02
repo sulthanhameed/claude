@@ -31,6 +31,11 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
   );
   assert.match(hero, /col-\[1\/-1\] row-start-2 sm:col-\[1\/2\]/);
   assert.match(hero, /isCenter \? size : Math\.max\(44, size\)/);
+  assert.match(
+    hero,
+    /lg:grid-cols-\[minmax\(0,30rem\)_clamp\(380px,46vw,640px\)\]/,
+  );
+  assert.match(hero, /lg:text-\[clamp\(3rem,5vw,4rem\)\]/);
 });
 
 test("orbit and satellite tap targets fit at representative viewport widths", () => {
@@ -41,7 +46,9 @@ test("orbit and satellite tap targets fit at representative viewport widths", ()
     const column =
       viewport < 768
         ? Math.min(560, Math.max(128, viewport * 0.42))
-        : Math.min(560, Math.max(260, viewport * 0.4));
+        : viewport < 1024
+          ? Math.min(560, Math.max(260, viewport * 0.4))
+          : Math.min(640, Math.max(380, viewport * 0.46));
     const padding = viewport < 640 ? 8 : 0;
     const available = column - 2 * padding;
     const scale = orbitScale(available);
@@ -75,5 +82,5 @@ test("orbit and satellite tap targets fit at representative viewport widths", ()
 
 test("scale has no overflow-inducing minimum and remains capped on large displays", () => {
   assert.equal(orbitScale(112), 112 / ORBIT_OUTER);
-  assert.equal(orbitScale(1000), 560 / ORBIT_OUTER);
+  assert.equal(orbitScale(1000), 640 / ORBIT_OUTER);
 });
