@@ -1,0 +1,79 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import ts from "typescript";
+
+// Load the actual hook's pure geometry function, without mounting React.
+const hookSource = fs.readFileSync(
+  new URL("../src/hooks/useOrbitScale.ts", import.meta.url),
+  "utf8",
+);
+const js = ts.transpileModule(hookSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText;
+const exports = {};
+vm.runInNewContext(js, { exports, require: () => ({}) });
+const { orbitScale, ORBIT_OUTER, ORBIT_BASE, ORBIT_MARGIN } = exports;
+const hero = fs.readFileSync(
+  new URL("../src/components/Hero.tsx", import.meta.url),
+  "utf8",
+);
+
+test("the hero keeps its grid and orbit placements at all breakpoints", () => {
+  assert.match(
+    hero,
+    /grid-cols-\[minmax\(0,34rem\)_minmax\(0,clamp\(128px,42vw,560px\)\)\]/,
+  );
+  assert.match(
+    hero,
+    /col-\[2\/3\] row-start-1 flex min-w-0 items-center px-2 sm:row-\[1\/3\] sm:px-0/,
+  );
+  assert.match(hero, /col-\[1\/-1\] row-start-2 sm:col-\[1\/2\]/);
+  assert.match(hero, /isCenter \? size : Math\.max\(44, size\)/);
+});
+
+test("orbit and satellite tap targets fit at representative viewport widths", () => {
+  for (const viewport of [
+    280, 320, 360, 375, 390, 414, 480, 540, 640, 768, 1024, 1280, 1440, 1920,
+    2560,
+  ]) {
+    const column =
+      viewport < 768
+        ? Math.min(560, Math.max(128, viewport * 0.42))
+        : Math.min(560, Math.max(260, viewport * 0.4));
+    const padding = viewport < 640 ? 8 : 0;
+    const available = column - 2 * padding;
+    const scale = orbitScale(available);
+    assert.ok(
+      ORBIT_OUTER * scale <= available + 1e-9,
+      `orbit exceeds its column at ${viewport}px`,
+    );
+    assert.ok(
+      ORBIT_BASE * scale <= available,
+      `frame exceeds its column at ${viewport}px`,
+    );
+    for (const [x, diameter] of [
+      [400, 110],
+      [60, 110],
+      [70, 96],
+      [400, 96],
+    ]) {
+      const target = Math.max(44, diameter * scale);
+      const center = (ORBIT_MARGIN.left + x) * scale;
+      assert.ok(
+        center - target / 2 >= -padding - 1,
+        `target overflows left at ${viewport}px`,
+      );
+      assert.ok(
+        center + target / 2 <= available + padding + 1,
+        `target overflows right at ${viewport}px`,
+      );
+    }
+  }
+});
+
+test("scale has no overflow-inducing minimum and remains capped on large displays", () => {
+  assert.equal(orbitScale(112), 112 / ORBIT_OUTER);
+  assert.equal(orbitScale(1000), 560 / ORBIT_OUTER);
+});
