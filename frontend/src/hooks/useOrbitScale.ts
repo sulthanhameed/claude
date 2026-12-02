@@ -34,22 +34,18 @@ export const ORBIT_OUTER = ORBIT_BASE + ORBIT_MARGIN.left + ORBIT_MARGIN.right;
 /** Widest the whole composition is allowed to get. */
 export const ORBIT_MAX = 560;
 
-/** Densest it is allowed to get before it stops being tappable. */
-const MIN_FRAME = 220;
-
 /**
  * The scale factor for an available width.
  *
  * `available` is the width of the box the orbit will live in, badges included.
- * There is no arbitrary floor: on a 280 px foldable the column is ~248 px and
- * the orbit simply gets smaller, rather than overflowing because a constant
- * said it should not. `MIN_FRAME` only guards against a zero-width container.
+ * There is no minimum size: narrow phone columns need a smaller orbit.
+ * Interactive satellite buttons maintain their own minimum tap target.
  */
 export function orbitScale(available: number): number {
   if (!Number.isFinite(available) || available <= 0) return 1;
   const capped = Math.min(available, ORBIT_MAX);
   const scale = capped / ORBIT_OUTER;
-  return Math.max(MIN_FRAME / ORBIT_BASE, scale);
+  return scale;
 }
 
 export interface OrbitFit {
@@ -72,7 +68,9 @@ export interface OrbitFit {
  * gets the right answer in all three cases, including the one that broke:
  * a window resized in place.
  */
-export function useOrbitFit(ref: React.RefObject<HTMLElement | null>): OrbitFit {
+export function useOrbitFit(
+  ref: React.RefObject<HTMLElement | null>,
+): OrbitFit {
   const [available, setAvailable] = useState(() => {
     if (typeof window === "undefined") return ORBIT_OUTER;
     return Math.min(window.innerWidth, 1152);

@@ -12,12 +12,15 @@ type Slot = "center" | "tr" | "bl" | "tl" | "br";
  * Using top/left so we can transition them smoothly with CSS.
  * Each value is the CENTER of the dish circle.
  */
-const SLOT_POS: Record<Slot, { left: number; top: number; size: number; z: number }> = {
+const SLOT_POS: Record<
+  Slot,
+  { left: number; top: number; size: number; z: number }
+> = {
   center: { left: 230, top: 230, size: 280, z: 20 },
-  tr:     { left: 400, top:  60, size: 110, z: 30 },
-  bl:     { left:  60, top: 380, size: 110, z: 30 },
-  tl:     { left:  70, top:  85, size:  96, z: 30 },
-  br:     { left: 400, top: 400, size:  96, z: 30 },
+  tr: { left: 400, top: 60, size: 110, z: 30 },
+  bl: { left: 60, top: 380, size: 110, z: 30 },
+  tl: { left: 70, top: 85, size: 96, z: 30 },
+  br: { left: 400, top: 400, size: 96, z: 30 },
 };
 
 const slotsFromPool = (pool: FoodItem[]): Record<Slot, string> => ({
@@ -114,50 +117,57 @@ export default function Hero() {
         康
       </div>
 
-      {/* ─── Content ─── */}
-      {/* From xl up the text and the orbit sit side by side; below that they
-          stack. `xl` is 1280 px because that is the first width at which the
-          orbit's column is actually wide enough for the composition — the old
-          `lg` (1024) left it 406 px for a 450 px shape. Between 640 and 1280
-          the orbit is centred under the text at up to 560 px, which is a
-          bigger, easier-to-tap version than either column could offer. */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 sm:gap-12 lg:px-8 lg:pt-32 xl:grid-cols-[1.02fr_1fr] xl:gap-16 xl:pt-36">
-        {/* ─── Left: text content ─── */}
-        <div className="relative z-10">
-          <div className="inline-flex animate-fade-up items-center gap-3 rounded-full border border-emerald-200 bg-white/70 px-5 py-2 font-mono tracking-eyebrow text-khang-red shadow-sm backdrop-blur-md">
+      {/* The orbit shares the headline row on phones. Below it, the
+          subtitle and actions span both columns for comfortable reading.
+          From sm up, the complete copy sits beside the orbit. */}
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:gap-x-10 lg:px-8 xl:gap-x-12 xl:pt-36">
+        {/* ─── Column 1 · row 1: eyebrow + headline ─── */}
+        <div className="relative z-10 min-w-0 col-start-1 row-start-1">
+          <div className="inline-flex animate-fade-up items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-khang-red sm:gap-3 sm:rounded-full sm:border sm:border-emerald-200 sm:bg-white/70 sm:px-5 sm:py-2 sm:text-[16px] sm:tracking-eyebrow sm:shadow-sm sm:backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="font-cn text-sm tracking-[0.15em]">欢迎光临</span>
-            <span className="h-3 w-px bg-emerald-300" />
+            <span className="hidden font-cn text-sm tracking-[0.15em] md:inline">
+              欢迎光临
+            </span>
+            <span className="hidden h-3 w-px bg-emerald-300 md:block" />
             Now Delivering
           </div>
 
-          <h1 className="mt-6 animate-fade-up delay-100 font-brush tracking-display text-[clamp(2.5rem,7.2vw,5rem)] leading-[1.02] text-khang-ink sm:mt-8">
+          <h1 className="mt-4 animate-fade-up delay-100 font-brush tracking-display text-[clamp(1rem,5.1vw,2.5rem)] leading-[1.08] text-khang-ink sm:mt-8 sm:text-[clamp(1.9rem,6vw,5rem)] sm:leading-[1.02]">
             Authentic
             <br />
-            <span className="italic font-light text-khang-red">Chinese</span>{" "}
+            <span className="italic font-light text-khang-red">
+              Chinese
+            </span>{" "}
             flavors,
             <br />
             <span className="font-display font-light">crafted</span>{" "}
             <span className="font-brush font-medium">fresh.</span>
           </h1>
+        </div>
 
-          <p className="mt-6 max-w-lg animate-fade-up delay-200 font-body text-[15px] font-light leading-[1.75] tracking-wide text-zinc-600 sm:mt-7 sm:text-[17px] sm:leading-[1.85]">
-            Hand‑folded dim sum, wok‑tossed noodles &amp; sizzling specialities —
-            the soul of Canton &amp; Sichuan, delivered to your door in 30 minutes.
+        {/* ─── Rows 2+: subtitle, actions, stats ───
+            Full width beneath the headline + orbit on a phone; back inside
+            column one from `sm` up, where the orbit spans both rows beside
+            the whole copy block. */}
+        <div className="relative z-10 col-[1/-1] row-start-2 sm:col-[1/2]">
+          <p className="mt-2 max-w-lg animate-fade-up delay-200 font-body text-[15px] font-light leading-[1.75] tracking-wide text-zinc-600 sm:mt-7 sm:text-[17px] sm:leading-[1.85]">
+            Hand‑folded dim sum, wok‑tossed noodles &amp; sizzling specialities
+            — the soul of Canton &amp; Sichuan, delivered to your door in 30
+            minutes.
           </p>
 
-          <div className="mt-10 flex animate-fade-up delay-300 flex-wrap items-center gap-4">
+          <div className="mt-6 flex animate-fade-up delay-300 flex-wrap items-center gap-2 sm:mt-10 sm:gap-4">
             <a
               href="#menu"
-              className="group relative overflow-hidden rounded-full bg-khang-ink px-10 py-4 font-display text-[0.95rem] font-semibold uppercase tracking-[0.15em] text-white shadow-[0_10px_40px_rgba(10,10,10,0.25)] transition hover:scale-105 hover:bg-khang-red"
+              className="group relative overflow-hidden rounded-full bg-khang-ink px-5 py-3 font-display text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_40px_rgba(10,10,10,0.25)] transition hover:scale-105 hover:bg-khang-red sm:px-10 sm:py-4 sm:text-[0.95rem] sm:tracking-[0.15em]"
             >
-              <span className="relative z-10 flex items-center gap-3">
+              <span className="relative z-10 flex items-center gap-2 sm:gap-3">
                 Order Now
                 <svg
-                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -170,9 +180,9 @@ export default function Hero() {
             </a>
             <a
               href="#about"
-              className="group inline-flex items-center gap-3 rounded-full border border-khang-ink/15 bg-white/70 px-8 py-3.5 font-display text-[0.95rem] font-medium uppercase tracking-[0.15em] text-khang-ink backdrop-blur-md transition hover:border-khang-red hover:text-khang-red"
+              className="group inline-flex items-center gap-2 rounded-full border border-khang-ink/15 bg-white/70 px-4 py-3 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] text-khang-ink backdrop-blur-md transition hover:border-khang-red hover:text-khang-red sm:gap-3 sm:px-8 sm:py-3.5 sm:text-[0.95rem] sm:tracking-[0.15em]"
             >
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-emerald-100 transition group-hover:bg-khang-red group-hover:text-white">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-100 text-[10px] transition group-hover:bg-khang-red group-hover:text-white sm:h-7 sm:w-7 sm:text-xs">
                 ▶
               </span>
               Our Story
@@ -180,17 +190,18 @@ export default function Hero() {
           </div>
 
           {/* Stats / Trust strip */}
-          <div className="mt-12 grid animate-fade-up delay-400 max-w-lg grid-cols-3 gap-6 border-t border-emerald-200/60 pt-8">
+          <div className="mt-8 grid animate-fade-up delay-400 max-w-lg grid-cols-3 gap-3 border-t border-emerald-200/60 pt-6 sm:mt-10 sm:gap-6 sm:pt-8">
             <Stat number="4.6★" label="583 Reviews" />
             <Stat number="10K+" label="Orders / mo" />
             <Stat number="30 min" label="Avg Delivery" />
           </div>
+        </div>
 
-          {/* Hint about interactivity (desktop) */}
-          <div className="mt-8 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 lg:flex">
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-            Tap any dish on the right to swap it to the centre →
-          </div>
+        {/* Hint about interactivity — its own full-width row so it can sit
+            under both columns instead of inside the narrow text one. */}
+        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex">
+          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+          Tap any dish beside the headline to swap it to the centre →
         </div>
 
         {/* ─── The dish orbit ─────────────────────────────────────────────
@@ -206,285 +217,312 @@ export default function Hero() {
             multiplied by one factor, so the composition is identical at
             300 px and at 560 px and the flight between slots stays exact.
             ─────────────────────────────────────────────────────────────── */}
-        <div
-          ref={orbitRef}
-          className="relative mx-auto flex w-full items-center justify-center"
-          style={{ maxWidth: `min(100%, ${ORBIT_MAX}px)` }}
-        >
-          {/* The inward frame holds the rings and dishes. It is inset by the
-              badge overhang so that the badges, which hang past its edges,
-              still land inside the outer box the column was measured for. */}
+        <div className="col-[2/3] row-start-1 flex min-w-0 items-center px-2 sm:row-[1/3] sm:px-0">
           <div
-            className="relative"
+            ref={orbitRef}
+            className="relative mx-auto flex w-full items-center justify-center sm:justify-end"
             style={{
-              width: orbit.frame,
-              height: orbit.frame,
-              marginLeft: ORBIT_MARGIN.left * orbit.scale,
+              maxWidth: `min(100%, ${ORBIT_MAX}px)`,
+              paddingRight: ORBIT_MARGIN.right * orbit.scale,
             }}
           >
-            {/* dashed orbit ring */}
+            {/* The inward frame holds the rings and dishes. It is inset by the
+              badge overhang so that the badges, which hang past its edges,
+              still land inside the outer box the column was measured for. */}
             <div
-              className="absolute rounded-full border border-dashed border-emerald-300/60 animate-spin-slow"
+              className="relative"
               style={{
-                left: 0,
-                top: 0,
                 width: orbit.frame,
                 height: orbit.frame,
-                animationDuration: "60s",
+                marginLeft: ORBIT_MARGIN.left * orbit.scale,
               }}
-            />
-
-            {/* solid inner disc */}
-            <div
-              className="absolute rounded-full border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-white"
-              style={{
-                left: 60 * orbit.scale,
-                top: 60 * orbit.scale,
-                width: 340 * orbit.scale,
-                height: 340 * orbit.scale,
-                boxShadow: `0 ${20 * orbit.scale}px ${60 * orbit.scale}px rgba(6,78,46,0.18)`,
-              }}
-            />
-
-            {/* steam, rising from the centre dish */}
-            {[0, 0.6, 1.2, 1.8].map((delay, i) => (
+            >
+              {/* dashed orbit ring */}
               <div
-                key={`steam-${i}`}
-                className="pointer-events-none absolute z-10"
+                className="absolute rounded-full border border-dashed border-emerald-300/60 animate-spin-slow"
                 style={{
-                  left: (232 + i * 14) * orbit.scale,
-                  top: 96 * orbit.scale,
-                  animationDelay: `${delay}s`,
+                  left: 0,
+                  top: 0,
+                  width: orbit.frame,
+                  height: orbit.frame,
+                  animationDuration: "60s",
                 }}
-              >
+              />
+
+              {/* solid inner disc */}
+              <div
+                className="absolute rounded-full border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-white"
+                style={{
+                  left: 60 * orbit.scale,
+                  top: 60 * orbit.scale,
+                  width: 340 * orbit.scale,
+                  height: 340 * orbit.scale,
+                  boxShadow: `0 ${20 * orbit.scale}px ${60 * orbit.scale}px rgba(6,78,46,0.18)`,
+                }}
+              />
+
+              {/* steam, rising from the centre dish */}
+              {[0, 0.6, 1.2, 1.8].map((delay, i) => (
                 <div
-                  className="steam rounded-full bg-white/60 blur-sm"
-                  style={{ width: 8 * orbit.scale, height: 8 * orbit.scale }}
-                />
-              </div>
-            ))}
-
-            {/* the dishes */}
-            {pool.map((item) => {
-              const slot = idToSlot(item.id);
-              if (!slot) return null;
-              const base = SLOT_POS[slot];
-              const isCenter = slot === "center";
-              const isHighlighted = highlightId === item.id;
-              const size = base.size * orbit.scale;
-
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => swap(slot)}
-                  disabled={isCenter || animating}
-                  aria-label={isCenter ? item.name : `Show ${item.name}`}
-                  className={`group absolute -translate-x-1/2 -translate-y-1/2 ${
-                    isCenter ? "cursor-default" : "cursor-pointer"
-                  }`}
+                  key={`steam-${i}`}
+                  className="pointer-events-none absolute z-10"
                   style={{
-                    left: base.left * orbit.scale,
-                    top: base.top * orbit.scale,
-                    width: size,
-                    height: size,
-                    zIndex: isHighlighted ? 50 : base.z,
-                    // the flying animation: position and size glide together
-                    transition:
-                      "left 850ms cubic-bezier(0.34, 1.3, 0.4, 1), " +
-                      "top 850ms cubic-bezier(0.34, 1.3, 0.4, 1), " +
-                      "width 700ms cubic-bezier(0.22, 1, 0.36, 1), " +
-                      "height 700ms cubic-bezier(0.22, 1, 0.36, 1)",
-                    willChange: "left, top, width, height",
+                    left: (232 + i * 14) * orbit.scale,
+                    top: 96 * orbit.scale,
+                    animationDelay: `${delay}s`,
                   }}
                 >
                   <div
-                    className={`relative h-full w-full overflow-hidden rounded-full transition-all duration-700 ${
-                      isCenter
-                        ? "ring-8 ring-white shadow-[0_30px_60px_rgba(6,78,46,0.3)] animate-glow-soft"
-                        : "ring-4 ring-white shadow-[0_15px_40px_rgba(6,78,46,0.2)] group-hover:ring-emerald-300 group-hover:shadow-[0_25px_55px_rgba(6,78,46,0.4)]"
-                    } ${isHighlighted ? "scale-[1.08]" : ""}`}
+                    className="steam rounded-full bg-white/60 blur-sm"
+                    style={{ width: 8 * orbit.scale, height: 8 * orbit.scale }}
+                  />
+                </div>
+              ))}
+
+              {/* the dishes */}
+              {pool.map((item) => {
+                const slot = idToSlot(item.id);
+                if (!slot) return null;
+                const base = SLOT_POS[slot];
+                const isCenter = slot === "center";
+                const isHighlighted = highlightId === item.id;
+                const size = base.size * orbit.scale;
+
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => swap(slot)}
+                    disabled={isCenter || animating}
+                    aria-label={isCenter ? item.name : `Show ${item.name}`}
+                    className={`group absolute grid place-items-center -translate-x-1/2 -translate-y-1/2 ${
+                      isCenter ? "cursor-default" : "cursor-pointer"
+                    }`}
+                    style={{
+                      left: base.left * orbit.scale,
+                      top: base.top * orbit.scale,
+                      width: isCenter ? size : Math.max(44, size),
+                      height: isCenter ? size : Math.max(44, size),
+                      zIndex: isHighlighted ? 50 : base.z,
+                      // the flying animation: position and size glide together
+                      transition:
+                        "left 850ms cubic-bezier(0.34, 1.3, 0.4, 1), " +
+                        "top 850ms cubic-bezier(0.34, 1.3, 0.4, 1), " +
+                        "width 700ms cubic-bezier(0.22, 1, 0.36, 1), " +
+                        "height 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      willChange: "left, top, width, height",
+                    }}
                   >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className={`h-full w-full object-cover transition-transform duration-700 ${
-                        isCenter ? "animate-spin-slow" : "group-hover:scale-110"
-                      }`}
-                      style={isCenter ? { animationDuration: "50s" } : undefined}
-                    />
-
-                    {/* centre-only label */}
                     <div
-                      className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent text-center text-white transition-opacity duration-500 ${
-                        isCenter ? "opacity-100 delay-200" : "opacity-0"
-                      }`}
-                      style={{
-                        padding: `${10 * orbit.scale}px ${12 * orbit.scale}px`,
-                        paddingTop: 40 * orbit.scale,
-                      }}
+                      style={{ width: size, height: size }}
+                      className={`relative overflow-hidden rounded-full transition-all duration-700 ${
+                        isCenter
+                          ? "ring-8 ring-white shadow-[0_30px_60px_rgba(6,78,46,0.3)] animate-glow-soft"
+                          : "ring-4 ring-white shadow-[0_15px_40px_rgba(6,78,46,0.2)] group-hover:ring-emerald-300 group-hover:shadow-[0_25px_55px_rgba(6,78,46,0.4)]"
+                      } ${isHighlighted ? "scale-[1.08]" : ""}`}
                     >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className={`h-full w-full object-cover transition-transform duration-700 ${
+                          isCenter
+                            ? "animate-spin-slow"
+                            : "group-hover:scale-110"
+                        }`}
+                        style={
+                          isCenter ? { animationDuration: "50s" } : undefined
+                        }
+                      />
+
+                      {/* centre-only label */}
                       <div
-                        className="font-cn tracking-wider text-emerald-200"
-                        style={{ fontSize: Math.max(11, 17 * orbit.scale) }}
+                        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent text-center text-white transition-opacity duration-500 ${
+                          isCenter && orbit.scale >= 0.4
+                            ? "opacity-100 delay-200"
+                            : "opacity-0"
+                        }`}
+                        style={{
+                          padding: `${10 * orbit.scale}px ${12 * orbit.scale}px`,
+                          paddingTop: 40 * orbit.scale,
+                        }}
                       >
-                        {item.chineseName}
+                        <div
+                          className="font-cn tracking-wider text-emerald-200"
+                          style={{ fontSize: Math.max(11, 17 * orbit.scale) }}
+                        >
+                          {item.chineseName}
+                        </div>
+                        <div
+                          className="font-display font-semibold tracking-tight"
+                          style={{ fontSize: Math.max(10, 13 * orbit.scale) }}
+                        >
+                          {item.name}
+                        </div>
+                        <div
+                          className="mt-0.5 inline-flex items-center gap-1.5 font-mono font-semibold tracking-[0.15em] text-emerald-200"
+                          style={{ fontSize: Math.max(8, 10 * orbit.scale) }}
+                        >
+                          <StarIcon
+                            style={{
+                              width: 11 * orbit.scale,
+                              height: 11 * orbit.scale,
+                            }}
+                          />
+                          {item.rating} · ₹{item.price}
+                        </div>
                       </div>
-                      <div
-                        className="font-display font-semibold tracking-tight"
-                        style={{ fontSize: Math.max(10, 13 * orbit.scale) }}
-                      >
-                        {item.name}
-                      </div>
-                      <div
-                        className="mt-0.5 inline-flex items-center gap-1.5 font-mono font-semibold tracking-[0.15em] text-emerald-200"
-                        style={{ fontSize: Math.max(8, 10 * orbit.scale) }}
-                      >
-                        <StarIcon
-                          style={{ width: 11 * orbit.scale, height: 11 * orbit.scale }}
-                        />
-                        {item.rating} · ₹{item.price}
-                      </div>
+
+                      {/* side-only hover wash */}
+                      {!isCenter && (
+                        <div className="pointer-events-none absolute inset-0 bg-khang-ink/0 transition duration-300 group-hover:bg-khang-ink/15" />
+                      )}
+
+                      {isHighlighted && (
+                        <span className="pointer-events-none absolute inset-0 rounded-full ring-4 ring-emerald-400/70 animate-glow-soft" />
+                      )}
                     </div>
 
-                    {/* side-only hover wash */}
-                    {!isCenter && (
-                      <div className="pointer-events-none absolute inset-0 bg-khang-ink/0 transition duration-300 group-hover:bg-khang-ink/15" />
-                    )}
-
-                    {isHighlighted && (
-                      <span className="pointer-events-none absolute inset-0 rounded-full ring-4 ring-emerald-400/70 animate-glow-soft" />
-                    )}
-                  </div>
-
-                        {/* price chip — the satellites sit close together once
+                    {/* price chip — the satellites sit close together once
                       scaled past this, so the chips go before they collide */}
-                  {orbit.scale > 0.72 && (
-                    <div
-                      className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-khang-ink font-mono font-semibold text-white shadow-md transition-all duration-500 group-hover:bg-khang-red ${
-                        isCenter ? "-bottom-1 opacity-0" : "-bottom-2 opacity-100"
-                      }`}
-                      style={{
-                        padding: `${2 * orbit.scale}px ${10 * orbit.scale}px`,
-                        fontSize: Math.max(8, 10 * orbit.scale),
-                      }}
-                    >
-                      ₹{item.price}
-                    </div>
-                  )}
+                    {orbit.scale > 0.72 && (
+                      <div
+                        className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-khang-ink font-mono font-semibold text-white shadow-md transition-all duration-500 group-hover:bg-khang-red ${
+                          isCenter
+                            ? "-bottom-1 opacity-0"
+                            : "-bottom-2 opacity-100"
+                        }`}
+                        style={{
+                          padding: `${2 * orbit.scale}px ${10 * orbit.scale}px`,
+                          fontSize: Math.max(8, 10 * orbit.scale),
+                        }}
+                      >
+                        ₹{item.price}
+                      </div>
+                    )}
 
-                  {/* hover tooltip — pointer devices only, so it is never in
+                    {/* hover tooltip — pointer devices only, so it is never in
                       the way on a tablet */}
-                  {!isCenter && (
-                    <div
-                      className="pointer-events-none absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display font-semibold tracking-tight text-khang-ink opacity-0 shadow-lg ring-1 ring-emerald-100 transition group-hover:opacity-100 lg:block"
-                      style={{ bottom: "calc(100% + 8px)", fontSize: 10 }}
-                    >
-                      {item.name} <span className="text-khang-red">·</span>{" "}
-                      <span className="font-mono text-[9px]">tap to swap</span>
-                    </div>
-                  )}
-                </button>
-              );
-            })}
+                    {!isCenter && (
+                      <div
+                        className="pointer-events-none absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-display font-semibold tracking-tight text-khang-ink opacity-0 shadow-lg ring-1 ring-emerald-100 transition group-hover:opacity-100 lg:block"
+                        style={{ bottom: "calc(100% + 8px)", fontSize: 10 }}
+                      >
+                        {item.name} <span className="text-khang-red">·</span>{" "}
+                        <span className="font-mono text-[9px]">
+                          tap to swap
+                        </span>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
 
-            {/* "Best Seller" pill. It is the one badge wide enough to collide
+              {/* "Best Seller" pill. It is the one badge wide enough to collide
                 with a satellite dish once the orbit shrinks below a phone, so
                 it is the one badge that is dropped — the from-price bubble and
                 the fresh badge are round and sit clear of the ring. */}
-            {orbit.scale > 0.8 && (
-              <div
-                className="pointer-events-none absolute z-30 inline-flex animate-drift-x items-center gap-1.5 rounded-full bg-khang-ink font-mono font-semibold uppercase text-white shadow-lg"
-                style={{
-                  left: orbit.frame / 2,
-                  top: -10,
-                  transform: "translateX(-50%)",
-                  padding: `${6 * orbit.scale}px ${14 * orbit.scale}px`,
-                  fontSize: Math.max(8, 10 * orbit.scale),
-                  letterSpacing: "0.18em",
-                }}
-              >
-                <FlameIcon
-                  className="text-emerald-300"
-                  style={{ width: 11 * orbit.scale, height: 11 * orbit.scale }}
-                />
-                Best Seller
-              </div>
-            )}
-
-            {/* from-price bubble */}
-            <div
-              className="pointer-events-none absolute z-30 grid animate-float-soft place-items-center rounded-full bg-gradient-to-br from-khang-red to-khang-red-dark text-white ring-4 ring-white"
-              style={{
-                right: -6 * orbit.scale,
-                bottom: 96 * orbit.scale,
-                width: 76 * orbit.scale,
-                height: 76 * orbit.scale,
-                boxShadow: `0 ${12 * orbit.scale}px ${30 * orbit.scale}px rgba(6,78,46,0.35)`,
-                animationDelay: "1.5s",
-              }}
-            >
-              <div className="text-center leading-none">
+              {orbit.scale > 0.8 && (
                 <div
-                  className="font-mono uppercase text-white/70"
+                  className="pointer-events-none absolute z-30 inline-flex animate-drift-x items-center gap-1.5 rounded-full bg-khang-ink font-mono font-semibold uppercase text-white shadow-lg"
                   style={{
-                    fontSize: Math.max(7, 9 * orbit.scale),
-                    letterSpacing: "0.12em",
+                    left: orbit.frame / 2,
+                    top: -10,
+                    transform: "translateX(-50%)",
+                    padding: `${6 * orbit.scale}px ${14 * orbit.scale}px`,
+                    fontSize: Math.max(8, 10 * orbit.scale),
+                    letterSpacing: "0.18em",
                   }}
                 >
-                  from
-                </div>
-                <div
-                  className="mt-0.5 font-brush font-semibold"
-                  style={{ fontSize: Math.max(11, 19 * orbit.scale) }}
-                >
-                  ₹160
-                </div>
-              </div>
-            </div>
-
-            {/* rotating "fresh" badge */}
-            <div
-              className="pointer-events-none absolute z-30 animate-spin-slow"
-              style={{
-                left: -10 * orbit.scale,
-                bottom: 8 * orbit.scale,
-                width: 78 * orbit.scale,
-                height: 78 * orbit.scale,
-                animationDuration: "20s",
-              }}
-            >
-              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
-                <defs>
-                  <path
-                    id="hero-circle-text"
-                    d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+                  <FlameIcon
+                    className="text-emerald-300"
+                    style={{
+                      width: 11 * orbit.scale,
+                      height: 11 * orbit.scale,
+                    }}
                   />
-                </defs>
-                <text
-                  className="fill-khang-ink font-mono font-semibold uppercase"
-                  style={{ fontSize: 11, letterSpacing: "0.3em" }}
-                >
-                  <textPath href="#hero-circle-text">
-                    ✦ Hand-crafted · Fresh daily ·
-                  </textPath>
-                </text>
-              </svg>
-              <div className="absolute inset-0 grid place-items-center">
+                  Best Seller
+                </div>
+              )}
+
+              {/* Small layouts keep the dish targets clear of decorative badges. */}
+              {orbit.scale >= 0.4 && (
                 <div
-                  className="grid place-items-center rounded-full bg-emerald-500 font-brush font-medium text-white"
+                  className="pointer-events-none absolute z-30 grid animate-float-soft place-items-center rounded-full bg-gradient-to-br from-khang-red to-khang-red-dark text-white ring-4 ring-white"
                   style={{
-                    width: 36 * orbit.scale,
-                    height: 36 * orbit.scale,
-                    fontSize: Math.max(11, 15 * orbit.scale),
+                    right: -6 * orbit.scale,
+                    bottom: 96 * orbit.scale,
+                    width: 76 * orbit.scale,
+                    height: 76 * orbit.scale,
+                    boxShadow: `0 ${12 * orbit.scale}px ${30 * orbit.scale}px rgba(6,78,46,0.35)`,
+                    animationDelay: "1.5s",
                   }}
                 >
-                  新
+                  <div className="text-center leading-none">
+                    <div
+                      className="font-mono uppercase text-white/70"
+                      style={{
+                        fontSize: Math.max(7, 9 * orbit.scale),
+                        letterSpacing: "0.12em",
+                      }}
+                    >
+                      from
+                    </div>
+                    <div
+                      className="mt-0.5 font-brush font-semibold"
+                      style={{ fontSize: Math.max(11, 19 * orbit.scale) }}
+                    >
+                      ₹160
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
+              {/* rotating "fresh" badge */}
+              {orbit.scale >= 0.4 && (
+                <div
+                  className="pointer-events-none absolute z-30 animate-spin-slow"
+                  style={{
+                    left: -10 * orbit.scale,
+                    bottom: 8 * orbit.scale,
+                    width: 78 * orbit.scale,
+                    height: 78 * orbit.scale,
+                    animationDuration: "20s",
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 100 100"
+                    className="absolute inset-0 h-full w-full"
+                  >
+                    <defs>
+                      <path
+                        id="hero-circle-text"
+                        d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+                      />
+                    </defs>
+                    <text
+                      className="fill-khang-ink font-mono font-semibold uppercase"
+                      style={{ fontSize: 11, letterSpacing: "0.3em" }}
+                    >
+                      <textPath href="#hero-circle-text">
+                        ✦ Hand-crafted · Fresh daily ·
+                      </textPath>
+                    </text>
+                  </svg>
+                  <div className="absolute inset-0 grid place-items-center">
+                    <div
+                      className="grid place-items-center rounded-full bg-emerald-500 font-brush font-medium text-white"
+                      style={{
+                        width: 36 * orbit.scale,
+                        height: 36 * orbit.scale,
+                        fontSize: Math.max(11, 15 * orbit.scale),
+                      }}
+                    >
+                      新
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
-
       </div>
 
       {/* Scroll cue */}
