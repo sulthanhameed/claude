@@ -42,7 +42,7 @@ test("desktop-style hero uses content height even in narrow desktop browsers", (
   assert.match(hero, /min-h-screen w-full overflow-hidden bg-white md:min-h-0/);
   assert.match(
     hero,
-    /md:min-h-0 md:grid-cols-\[minmax\(0,34rem\)_clamp\(260px,40vw,560px\)\] md:gap-y-2 md:pb-6 md:pt-6/,
+    /md:min-h-0 md:grid-cols-\[minmax\(0,34rem\)_clamp\(260px,40vw,560px\)\] md:gap-y-2 md:pb-9 md:pt-9/,
   );
   assert.match(hero, /animate-fade-up delay-500 md:hidden/);
   assert.match(
@@ -66,7 +66,7 @@ test("desktop-style hero uses content height even in narrow desktop browsers", (
     new URL("../src/components/FeaturedCarousel.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(carousel, /py-24 sm:py-32 md:pt-0/);
+  assert.match(carousel, /pt-24 pb-4 sm:pt-32 sm:pb-6 md:pt-0/);
 });
 
 test("orbit and satellite tap targets fit at representative viewport widths", () => {
@@ -114,4 +114,18 @@ test("orbit and satellite tap targets fit at representative viewport widths", ()
 test("scale has no overflow-inducing minimum and remains capped on large displays", () => {
   assert.equal(orbitScale(112), 112 / ORBIT_OUTER);
   assert.equal(orbitScale(1000), 640 / ORBIT_OUTER);
+});
+
+test("menu begins without excessive section spacing and keeps navigation offset", () => {
+  const menu = fs.readFileSync(
+    new URL("../src/components/MenuSection.tsx", import.meta.url),
+    "utf8",
+  );
+  const nav = fs.readFileSync(
+    new URL("../src/components/Navbar.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(menu, /id="menu" className="relative scroll-mt-24 bg-white"/);
+  assert.match(menu, /max-w-7xl px-4 sm:px-6 lg:px-8/);
+  assert.match(nav, /headerRef\.current\?\.getBoundingClientRect\(\)\.height/);
 });
