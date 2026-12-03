@@ -72,7 +72,7 @@ export default function Navbar({ onSearch, onOpenAdmin, onOpenOrders }: Props) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 lg:sticky ${
           scrolled
             ? "bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(6,78,46,0.08)] border-b border-emerald-200/60"
             : "bg-white/40 backdrop-blur-md border-b border-white/40"

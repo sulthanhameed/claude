@@ -35,12 +35,12 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
     hero,
     /lg:grid-cols-\[minmax\(0,30rem\)_clamp\(380px,46vw,640px\)\]/,
   );
-  assert.match(hero, /lg:text-\[clamp\(3rem,5vw,4rem\)\]/);
+  assert.match(hero, /lg:text-\[clamp\(3rem,4.3vw,3.5rem\)\]/);
 });
 
 test("desktop hero uses content height and compact spacing", () => {
   assert.match(hero, /min-h-screen w-full overflow-hidden bg-white lg:min-h-0/);
-  assert.match(hero, /lg:min-h-0 lg:gap-y-2 lg:px-8 lg:pb-0 lg:pt-22/);
+  assert.match(hero, /lg:min-h-0 lg:gap-y-2 lg:px-8 lg:pb-0 lg:pt-0/);
   assert.match(hero, /animate-fade-up delay-500 lg:hidden/);
   assert.match(
     hero,
@@ -48,6 +48,14 @@ test("desktop hero uses content height and compact spacing", () => {
   );
   assert.match(hero, /sm:flex lg:hidden/);
   assert.match(hero, /Tap a dish to explore/);
+  const nav = fs.readFileSync(
+    new URL("../src/components/Navbar.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    nav,
+    /fixed inset-x-0 top-0 z-40 transition-all duration-500 lg:sticky/,
+  );
   const carousel = fs.readFileSync(
     new URL("../src/components/FeaturedCarousel.tsx", import.meta.url),
     "utf8",
