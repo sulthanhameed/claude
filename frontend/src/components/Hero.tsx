@@ -90,7 +90,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-white lg:min-h-0"
+      className="relative min-h-screen w-full overflow-hidden bg-white md:min-h-0"
     >
       {/* ─── Modern animated gradient mesh background ─── */}
       <div className="absolute inset-0 -z-10 bg-white">
@@ -120,10 +120,10 @@ export default function Hero() {
       {/* The orbit shares the headline row on phones. Below it, the
           subtitle and actions span both columns for comfortable reading.
           From sm up, the complete copy sits beside the orbit. */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:min-h-0 lg:gap-y-2 lg:px-8 lg:pb-0 lg:pt-0 xl:gap-x-8">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:min-h-0 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] md:gap-y-2 md:pb-0 md:pt-0 lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:px-8 xl:gap-x-8">
         {/* On desktop the copy is one grid item, preventing a tall orbit
             from stretching the gap between the heading and subtitle. */}
-        <div className="contents lg:col-start-1 lg:row-start-1 lg:block lg:self-center">
+        <div className="contents md:col-start-1 md:row-start-1 md:block md:self-center">
           {/* ─── Column 1 · row 1: eyebrow + headline ─── */}
           <div className="relative z-10 min-w-0 col-start-1 row-start-1">
             <div className="inline-flex animate-fade-up items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-khang-red sm:gap-3 sm:rounded-full sm:border sm:border-emerald-200 sm:bg-white/70 sm:px-5 sm:py-2 sm:text-[16px] sm:tracking-eyebrow sm:shadow-sm sm:backdrop-blur-md lg:text-[14px]">
@@ -200,7 +200,7 @@ export default function Hero() {
               <Stat number="10K+" label="Orders / mo" />
               <Stat number="30 min" label="Avg Delivery" />
             </div>
-            <div className="mt-3 hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-khang-ink/50 lg:flex">
+            <div className="mt-3 hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-khang-ink/50 md:flex">
               <span className="inline-block h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-500" />
               Tap a dish to explore →
             </div>
@@ -209,7 +209,7 @@ export default function Hero() {
 
         {/* Hint about interactivity — its own full-width row so it can sit
             under both columns instead of inside the narrow text one. */}
-        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex lg:hidden">
+        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex md:hidden">
           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
           Tap any dish beside the headline to swap it to the centre →
         </div>
@@ -227,7 +227,7 @@ export default function Hero() {
             multiplied by one factor, so the composition is identical at
             300 px and at 640 px and the flight between slots stays exact.
             ─────────────────────────────────────────────────────────────── */}
-        <div className="col-[2/3] row-start-1 flex min-w-0 items-center px-2 sm:row-[1/3] sm:px-0 lg:row-[1/2]">
+        <div className="col-[2/3] row-start-1 flex min-w-0 items-center px-2 sm:row-[1/3] sm:px-0 md:row-[1/2]">
           <div
             ref={orbitRef}
             className="relative mx-auto flex w-full items-center justify-center sm:justify-end"
@@ -432,7 +432,7 @@ export default function Hero() {
                 the fresh badge are round and sit clear of the ring. */}
               {orbit.scale > 0.8 && (
                 <div
-                  className="pointer-events-none absolute -top-[10px] z-30 inline-flex animate-drift-x items-center gap-1.5 rounded-full bg-khang-ink font-mono font-semibold uppercase text-white shadow-lg lg:top-0"
+                  className="pointer-events-none absolute -top-[10px] z-30 inline-flex animate-drift-x items-center gap-1.5 rounded-full bg-khang-ink font-mono font-semibold uppercase text-white shadow-lg md:top-0"
                   style={{
                     left: orbit.frame / 2,
                     transform: "translateX(-50%)",
@@ -535,7 +535,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll cue */}
-      <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 animate-fade-up delay-500 lg:hidden">
+      <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 animate-fade-up delay-500 md:hidden">
         <a
           href="#menu"
           className="flex flex-col items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-khang-ink/50 transition hover:text-khang-red"
