@@ -42,7 +42,7 @@ test("desktop-style hero uses content height even in narrow desktop browsers", (
   assert.match(hero, /min-h-screen w-full overflow-hidden bg-white md:min-h-0/);
   assert.match(
     hero,
-    /md:min-h-0 md:grid-cols-\[minmax\(0,34rem\)_clamp\(260px,40vw,560px\)\] md:gap-y-2 md:pb-12 md:pt-12/,
+    /md:min-h-0 md:grid-cols-\[minmax\(0,34rem\)_clamp\(260px,40vw,560px\)\] md:gap-y-2 md:pb-18 md:pt-18/,
   );
   assert.match(hero, /animate-fade-up delay-500 md:hidden/);
   assert.match(
