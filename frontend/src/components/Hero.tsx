@@ -138,7 +138,7 @@ export default function Hero() {
               Now Delivering
             </div>
 
-            <h1 className="mt-4 animate-fade-up delay-100 font-brush tracking-display text-[clamp(1rem,5.1vw,2.5rem)] leading-[1.08] text-khang-ink sm:mt-8 sm:text-[clamp(1.9rem,6vw,5rem)] sm:leading-[1.02] lg:mt-5 lg:text-[clamp(3rem,4.3vw,3.5rem)]">
+            <h1 className="mt-4 animate-fade-up delay-100 font-brush tracking-display text-[clamp(1rem,5.1vw,2.5rem)] leading-[1.08] text-khang-ink sm:mt-8 sm:text-[clamp(1.9rem,6vw,5rem)] sm:leading-[1.02] md:mt-4 md:text-[clamp(2.4rem,5.5vw,3.25rem)] lg:mt-5 lg:text-[clamp(3rem,4.3vw,3.5rem)]">
               Authentic
               <br />
               <span className="lg:whitespace-nowrap">
@@ -158,13 +158,13 @@ export default function Hero() {
             column one from `sm` up, where the orbit spans both rows beside
             the whole copy block. */}
           <div className="relative z-10 col-[1/-1] row-start-2 sm:col-[1/2]">
-            <p className="mt-2 max-w-lg animate-fade-up delay-200 font-body text-[15px] font-light leading-[1.75] tracking-wide text-zinc-600 sm:mt-7 sm:text-[17px] sm:leading-[1.85] lg:mt-5 lg:text-[16px] lg:leading-[1.7]">
+            <p className="mt-2 max-w-lg animate-fade-up delay-200 font-body text-[15px] font-light leading-[1.75] tracking-wide text-zinc-600 sm:mt-7 sm:text-[17px] sm:leading-[1.85] md:mt-3 md:text-[16px] md:leading-[1.7] lg:mt-5">
               Hand‑folded dim sum, wok‑tossed noodles &amp; sizzling
               specialities — the soul of Canton &amp; Sichuan, delivered to your
               door in 30 minutes.
             </p>
 
-            <div className="mt-6 flex animate-fade-up delay-300 flex-wrap items-center gap-2 sm:mt-10 sm:gap-4 lg:mt-7">
+            <div className="mt-6 flex animate-fade-up delay-300 flex-wrap items-center gap-2 sm:mt-10 sm:gap-4 md:mt-5 lg:mt-7">
               <a
                 href="#menu"
                 className="group relative overflow-hidden rounded-full bg-khang-ink px-5 py-3 font-display text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_40px_rgba(10,10,10,0.25)] transition hover:scale-105 hover:bg-khang-red sm:px-10 sm:py-4 sm:text-[0.95rem] sm:tracking-[0.15em]"
@@ -195,7 +195,7 @@ export default function Hero() {
             </div>
 
             {/* Stats / Trust strip */}
-            <div className="mt-8 grid animate-fade-up delay-400 max-w-lg grid-cols-3 gap-3 border-t border-emerald-200/60 pt-6 sm:mt-10 sm:gap-6 sm:pt-8 lg:mt-8 lg:pt-6">
+            <div className="mt-8 grid animate-fade-up delay-400 max-w-lg grid-cols-3 gap-3 border-t border-emerald-200/60 pt-6 sm:mt-10 sm:gap-6 sm:pt-8 md:mt-5 md:pt-4 lg:mt-8 lg:pt-6">
               <Stat number="4.6★" label="583 Reviews" />
               <Stat number="10K+" label="Orders / mo" />
               <Stat number="30 min" label="Avg Delivery" />

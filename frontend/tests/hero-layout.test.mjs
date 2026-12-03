@@ -51,6 +51,9 @@ test("desktop-style hero uses content height even in narrow desktop browsers", (
   );
   assert.match(hero, /sm:flex md:hidden/);
   assert.match(hero, /Tap a dish to explore/);
+  assert.match(hero, /md:mt-4 md:text-\[clamp\(2.4rem,5.5vw,3.25rem\)\]/);
+  assert.match(hero, /md:mt-3 md:text-\[16px\] md:leading-\[1.7\]/);
+  assert.match(hero, /md:mt-5 md:pt-4/);
   const nav = fs.readFileSync(
     new URL("../src/components/Navbar.tsx", import.meta.url),
     "utf8",
