@@ -32,7 +32,7 @@ export const ORBIT_MARGIN = { left: 10, right: 6, top: 10 } as const;
 export const ORBIT_OUTER = ORBIT_BASE + ORBIT_MARGIN.left + ORBIT_MARGIN.right;
 
 /** Widest the whole composition is allowed to get. */
-export const ORBIT_MAX = 560;
+export const ORBIT_MAX = 640;
 
 /**
  * The scale factor for an available width.

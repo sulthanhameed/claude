@@ -27,10 +27,32 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
   );
   assert.match(
     hero,
-    /col-\[2\/3\] row-start-1 flex min-w-0 items-center px-2 sm:row-\[1\/3\] sm:px-0/,
+    /col-\[2\/3\] row-start-1 flex min-w-0 items-center px-2 sm:row-\[1\/3\] sm:px-0 lg:row-\[1\/2\]/,
   );
   assert.match(hero, /col-\[1\/-1\] row-start-2 sm:col-\[1\/2\]/);
   assert.match(hero, /isCenter \? size : Math\.max\(44, size\)/);
+  assert.match(
+    hero,
+    /lg:grid-cols-\[minmax\(0,30rem\)_clamp\(380px,46vw,640px\)\]/,
+  );
+  assert.match(hero, /lg:text-\[clamp\(3rem,5vw,4rem\)\]/);
+});
+
+test("desktop hero uses content height and compact spacing", () => {
+  assert.match(hero, /min-h-screen w-full overflow-hidden bg-white lg:min-h-0/);
+  assert.match(hero, /lg:min-h-0 lg:gap-y-2 lg:px-8 lg:pb-0 lg:pt-22/);
+  assert.match(hero, /animate-fade-up delay-500 lg:hidden/);
+  assert.match(
+    hero,
+    /contents lg:col-start-1 lg:row-start-1 lg:block lg:self-center/,
+  );
+  assert.match(hero, /sm:flex lg:hidden/);
+  assert.match(hero, /Tap a dish to explore/);
+  const carousel = fs.readFileSync(
+    new URL("../src/components/FeaturedCarousel.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(carousel, /py-24 sm:py-32 lg:pt-0/);
 });
 
 test("orbit and satellite tap targets fit at representative viewport widths", () => {
@@ -41,7 +63,9 @@ test("orbit and satellite tap targets fit at representative viewport widths", ()
     const column =
       viewport < 768
         ? Math.min(560, Math.max(128, viewport * 0.42))
-        : Math.min(560, Math.max(260, viewport * 0.4));
+        : viewport < 1024
+          ? Math.min(560, Math.max(260, viewport * 0.4))
+          : Math.min(640, Math.max(380, viewport * 0.46));
     const padding = viewport < 640 ? 8 : 0;
     const available = column - 2 * padding;
     const scale = orbitScale(available);
@@ -75,5 +99,5 @@ test("orbit and satellite tap targets fit at representative viewport widths", ()
 
 test("scale has no overflow-inducing minimum and remains capped on large displays", () => {
   assert.equal(orbitScale(112), 112 / ORBIT_OUTER);
-  assert.equal(orbitScale(1000), 560 / ORBIT_OUTER);
+  assert.equal(orbitScale(1000), 640 / ORBIT_OUTER);
 });
