@@ -46,12 +46,13 @@ test("desktop hero uses content height and compact spacing", () => {
     hero,
     /contents lg:col-start-1 lg:row-start-1 lg:block lg:self-center/,
   );
-  assert.match(hero, /sm:flex lg:row-start-2 lg:mt-0/);
+  assert.match(hero, /sm:flex lg:hidden/);
+  assert.match(hero, /Tap a dish to explore/);
   const carousel = fs.readFileSync(
     new URL("../src/components/FeaturedCarousel.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(carousel, /py-24 sm:py-32 lg:pt-4/);
+  assert.match(carousel, /py-24 sm:py-32 lg:pt-0/);
 });
 
 test("orbit and satellite tap targets fit at representative viewport widths", () => {

@@ -198,12 +198,16 @@ export default function Hero() {
               <Stat number="10K+" label="Orders / mo" />
               <Stat number="30 min" label="Avg Delivery" />
             </div>
+            <div className="mt-3 hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-khang-ink/50 lg:flex">
+              <span className="inline-block h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-500" />
+              Tap a dish to explore →
+            </div>
           </div>
         </div>
 
         {/* Hint about interactivity — its own full-width row so it can sit
             under both columns instead of inside the narrow text one. */}
-        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex lg:row-start-2 lg:mt-0">
+        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex lg:hidden">
           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
           Tap any dish beside the headline to swap it to the centre →
         </div>
