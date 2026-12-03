@@ -40,7 +40,7 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
 
 test("desktop hero uses content height and compact spacing", () => {
   assert.match(hero, /min-h-screen w-full overflow-hidden bg-white lg:min-h-0/);
-  assert.match(hero, /lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-4 lg:pt-24/);
+  assert.match(hero, /lg:min-h-0 lg:gap-y-2 lg:px-8 lg:pb-0 lg:pt-22/);
   assert.match(hero, /animate-fade-up delay-500 lg:hidden/);
   assert.match(
     hero,
@@ -51,7 +51,7 @@ test("desktop hero uses content height and compact spacing", () => {
     new URL("../src/components/FeaturedCarousel.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(carousel, /py-24 sm:py-32 lg:pt-8/);
+  assert.match(carousel, /py-24 sm:py-32 lg:pt-4/);
 });
 
 test("orbit and satellite tap targets fit at representative viewport widths", () => {

@@ -120,7 +120,7 @@ export default function Hero() {
       {/* The orbit shares the headline row on phones. Below it, the
           subtitle and actions span both columns for comfortable reading.
           From sm up, the complete copy sits beside the orbit. */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-4 lg:pt-24 xl:gap-x-8">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:min-h-0 lg:gap-y-2 lg:px-8 lg:pb-0 lg:pt-22 xl:gap-x-8">
         {/* On desktop the copy is one grid item, preventing a tall orbit
             from stretching the gap between the heading and subtitle. */}
         <div className="contents lg:col-start-1 lg:row-start-1 lg:block lg:self-center">
