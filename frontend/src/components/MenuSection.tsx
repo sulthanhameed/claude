@@ -25,9 +25,9 @@ export default function MenuSection({ onView }: Props) {
   }, [active, sort, menu]);
 
   return (
-    <section id="menu" className="relative bg-white">
+    <section id="menu" className="relative scroll-mt-24 bg-white">
       {/* Heading */}
-      <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 sm:pt-32 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           number="02"
           eyebrow={active === "All" ? "Full Menu" : active}

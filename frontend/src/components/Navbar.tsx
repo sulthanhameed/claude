@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CartIcon, MenuIcon, SearchIcon, CloseIcon } from "./Icons";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -20,6 +20,7 @@ interface Props {
 }
 
 export default function Navbar({ onSearch, onOpenAdmin, onOpenOrders }: Props) {
+  const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -64,7 +65,8 @@ export default function Navbar({ onSearch, onOpenAdmin, onOpenOrders }: Props) {
     }
     const el = document.getElementById(id);
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 70;
+      const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 70;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
       window.scrollTo({ top, behavior: "smooth" });
     }
   };
@@ -72,6 +74,7 @@ export default function Navbar({ onSearch, onOpenAdmin, onOpenOrders }: Props) {
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 md:sticky ${
           scrolled
             ? "bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(6,78,46,0.08)] border-b border-emerald-200/60"

@@ -8,7 +8,7 @@ export default function FeaturedCarousel() {
   const loop = [...featured, ...featured, ...featured];
 
   return (
-    <section className="relative overflow-hidden bg-white py-24 sm:py-32 md:pt-0">
+    <section className="relative overflow-hidden bg-white pt-24 pb-4 sm:pt-32 sm:pb-6 md:pt-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           number="01"
