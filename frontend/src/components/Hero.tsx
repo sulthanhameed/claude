@@ -120,86 +120,90 @@ export default function Hero() {
       {/* The orbit shares the headline row on phones. Below it, the
           subtitle and actions span both columns for comfortable reading.
           From sm up, the complete copy sits beside the orbit. */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-12 lg:pt-24 xl:gap-x-8">
-        {/* ─── Column 1 · row 1: eyebrow + headline ─── */}
-        <div className="relative z-10 min-w-0 col-start-1 row-start-1">
-          <div className="inline-flex animate-fade-up items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-khang-red sm:gap-3 sm:rounded-full sm:border sm:border-emerald-200 sm:bg-white/70 sm:px-5 sm:py-2 sm:text-[16px] sm:tracking-eyebrow sm:shadow-sm sm:backdrop-blur-md lg:text-[14px]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span className="hidden font-cn text-sm tracking-[0.15em] md:inline">
-              欢迎光临
-            </span>
-            <span className="hidden h-3 w-px bg-emerald-300 md:block" />
-            Now Delivering
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-[minmax(0,34rem)_minmax(0,clamp(128px,42vw,560px))] content-center justify-center gap-x-2 gap-y-6 px-4 pb-28 pt-28 sm:gap-x-6 sm:gap-y-8 sm:px-6 sm:pt-32 md:grid-cols-[minmax(0,34rem)_clamp(260px,40vw,560px)] lg:grid-cols-[minmax(0,30rem)_clamp(380px,46vw,640px)] lg:gap-x-6 lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-4 lg:pt-24 xl:gap-x-8">
+        {/* On desktop the copy is one grid item, preventing a tall orbit
+            from stretching the gap between the heading and subtitle. */}
+        <div className="contents lg:col-start-1 lg:row-start-1 lg:block lg:self-center">
+          {/* ─── Column 1 · row 1: eyebrow + headline ─── */}
+          <div className="relative z-10 min-w-0 col-start-1 row-start-1">
+            <div className="inline-flex animate-fade-up items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-khang-red sm:gap-3 sm:rounded-full sm:border sm:border-emerald-200 sm:bg-white/70 sm:px-5 sm:py-2 sm:text-[16px] sm:tracking-eyebrow sm:shadow-sm sm:backdrop-blur-md lg:text-[14px]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span className="hidden font-cn text-sm tracking-[0.15em] md:inline">
+                欢迎光临
+              </span>
+              <span className="hidden h-3 w-px bg-emerald-300 md:block" />
+              Now Delivering
+            </div>
+
+            <h1 className="mt-4 animate-fade-up delay-100 font-brush tracking-display text-[clamp(1rem,5.1vw,2.5rem)] leading-[1.08] text-khang-ink sm:mt-8 sm:text-[clamp(1.9rem,6vw,5rem)] sm:leading-[1.02] lg:mt-5 lg:text-[clamp(3rem,5vw,4rem)]">
+              Authentic
+              <br />
+              <span className="italic font-light text-khang-red">
+                Chinese
+              </span>{" "}
+              flavors,
+              <br />
+              <span className="font-display font-light">crafted</span>{" "}
+              <span className="font-brush font-medium">fresh.</span>
+            </h1>
           </div>
 
-          <h1 className="mt-4 animate-fade-up delay-100 font-brush tracking-display text-[clamp(1rem,5.1vw,2.5rem)] leading-[1.08] text-khang-ink sm:mt-8 sm:text-[clamp(1.9rem,6vw,5rem)] sm:leading-[1.02] lg:text-[clamp(3rem,5vw,4rem)]">
-            Authentic
-            <br />
-            <span className="italic font-light text-khang-red">
-              Chinese
-            </span>{" "}
-            flavors,
-            <br />
-            <span className="font-display font-light">crafted</span>{" "}
-            <span className="font-brush font-medium">fresh.</span>
-          </h1>
-        </div>
-
-        {/* ─── Rows 2+: subtitle, actions, stats ───
+          {/* ─── Rows 2+: subtitle, actions, stats ───
             Full width beneath the headline + orbit on a phone; back inside
             column one from `sm` up, where the orbit spans both rows beside
             the whole copy block. */}
-        <div className="relative z-10 col-[1/-1] row-start-2 sm:col-[1/2]">
-          <p className="mt-2 max-w-lg animate-fade-up delay-200 font-body text-[15px] font-light leading-[1.75] tracking-wide text-zinc-600 sm:mt-7 sm:text-[17px] sm:leading-[1.85] lg:mt-5 lg:text-[16px] lg:leading-[1.7]">
-            Hand‑folded dim sum, wok‑tossed noodles &amp; sizzling specialities
-            — the soul of Canton &amp; Sichuan, delivered to your door in 30
-            minutes.
-          </p>
+          <div className="relative z-10 col-[1/-1] row-start-2 sm:col-[1/2]">
+            <p className="mt-2 max-w-lg animate-fade-up delay-200 font-body text-[15px] font-light leading-[1.75] tracking-wide text-zinc-600 sm:mt-7 sm:text-[17px] sm:leading-[1.85] lg:mt-5 lg:text-[16px] lg:leading-[1.7]">
+              Hand‑folded dim sum, wok‑tossed noodles &amp; sizzling
+              specialities — the soul of Canton &amp; Sichuan, delivered to your
+              door in 30 minutes.
+            </p>
 
-          <div className="mt-6 flex animate-fade-up delay-300 flex-wrap items-center gap-2 sm:mt-10 sm:gap-4 lg:mt-7">
-            <a
-              href="#menu"
-              className="group relative overflow-hidden rounded-full bg-khang-ink px-5 py-3 font-display text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_40px_rgba(10,10,10,0.25)] transition hover:scale-105 hover:bg-khang-red sm:px-10 sm:py-4 sm:text-[0.95rem] sm:tracking-[0.15em]"
-            >
-              <span className="relative z-10 flex items-center gap-2 sm:gap-3">
-                Order Now
-                <svg
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                >
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </a>
-            <a
-              href="#about"
-              className="group inline-flex items-center gap-2 rounded-full border border-khang-ink/15 bg-white/70 px-4 py-3 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] text-khang-ink backdrop-blur-md transition hover:border-khang-red hover:text-khang-red sm:gap-3 sm:px-8 sm:py-3.5 sm:text-[0.95rem] sm:tracking-[0.15em]"
-            >
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-100 text-[10px] transition group-hover:bg-khang-red group-hover:text-white sm:h-7 sm:w-7 sm:text-xs">
-                ▶
-              </span>
-              Our Story
-            </a>
-          </div>
+            <div className="mt-6 flex animate-fade-up delay-300 flex-wrap items-center gap-2 sm:mt-10 sm:gap-4 lg:mt-7">
+              <a
+                href="#menu"
+                className="group relative overflow-hidden rounded-full bg-khang-ink px-5 py-3 font-display text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_40px_rgba(10,10,10,0.25)] transition hover:scale-105 hover:bg-khang-red sm:px-10 sm:py-4 sm:text-[0.95rem] sm:tracking-[0.15em]"
+              >
+                <span className="relative z-10 flex items-center gap-2 sm:gap-3">
+                  Order Now
+                  <svg
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                  >
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </a>
+              <a
+                href="#about"
+                className="group inline-flex items-center gap-2 rounded-full border border-khang-ink/15 bg-white/70 px-4 py-3 font-display text-[0.8rem] font-medium uppercase tracking-[0.12em] text-khang-ink backdrop-blur-md transition hover:border-khang-red hover:text-khang-red sm:gap-3 sm:px-8 sm:py-3.5 sm:text-[0.95rem] sm:tracking-[0.15em]"
+              >
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-100 text-[10px] transition group-hover:bg-khang-red group-hover:text-white sm:h-7 sm:w-7 sm:text-xs">
+                  ▶
+                </span>
+                Our Story
+              </a>
+            </div>
 
-          {/* Stats / Trust strip */}
-          <div className="mt-8 grid animate-fade-up delay-400 max-w-lg grid-cols-3 gap-3 border-t border-emerald-200/60 pt-6 sm:mt-10 sm:gap-6 sm:pt-8 lg:mt-8 lg:pt-6">
-            <Stat number="4.6★" label="583 Reviews" />
-            <Stat number="10K+" label="Orders / mo" />
-            <Stat number="30 min" label="Avg Delivery" />
+            {/* Stats / Trust strip */}
+            <div className="mt-8 grid animate-fade-up delay-400 max-w-lg grid-cols-3 gap-3 border-t border-emerald-200/60 pt-6 sm:mt-10 sm:gap-6 sm:pt-8 lg:mt-8 lg:pt-6">
+              <Stat number="4.6★" label="583 Reviews" />
+              <Stat number="10K+" label="Orders / mo" />
+              <Stat number="30 min" label="Avg Delivery" />
+            </div>
           </div>
         </div>
 
         {/* Hint about interactivity — its own full-width row so it can sit
             under both columns instead of inside the narrow text one. */}
-        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex">
+        <div className="col-[1/-1] row-start-3 mt-2 hidden animate-fade-up delay-500 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-khang-ink/50 sm:flex lg:row-start-2 lg:mt-0">
           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
           Tap any dish beside the headline to swap it to the centre →
         </div>
@@ -217,7 +221,7 @@ export default function Hero() {
             multiplied by one factor, so the composition is identical at
             300 px and at 640 px and the flight between slots stays exact.
             ─────────────────────────────────────────────────────────────── */}
-        <div className="col-[2/3] row-start-1 flex min-w-0 items-center px-2 sm:row-[1/3] sm:px-0">
+        <div className="col-[2/3] row-start-1 flex min-w-0 items-center px-2 sm:row-[1/3] sm:px-0 lg:row-[1/2]">
           <div
             ref={orbitRef}
             className="relative mx-auto flex w-full items-center justify-center sm:justify-end"

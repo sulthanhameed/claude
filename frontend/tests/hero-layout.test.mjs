@@ -27,7 +27,7 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
   );
   assert.match(
     hero,
-    /col-\[2\/3\] row-start-1 flex min-w-0 items-center px-2 sm:row-\[1\/3\] sm:px-0/,
+    /col-\[2\/3\] row-start-1 flex min-w-0 items-center px-2 sm:row-\[1\/3\] sm:px-0 lg:row-\[1\/2\]/,
   );
   assert.match(hero, /col-\[1\/-1\] row-start-2 sm:col-\[1\/2\]/);
   assert.match(hero, /isCenter \? size : Math\.max\(44, size\)/);
@@ -40,8 +40,18 @@ test("the hero keeps its grid and orbit placements at all breakpoints", () => {
 
 test("desktop hero uses content height and compact spacing", () => {
   assert.match(hero, /min-h-screen w-full overflow-hidden bg-white lg:min-h-0/);
-  assert.match(hero, /lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-12 lg:pt-24/);
+  assert.match(hero, /lg:min-h-0 lg:gap-y-4 lg:px-8 lg:pb-4 lg:pt-24/);
   assert.match(hero, /animate-fade-up delay-500 lg:hidden/);
+  assert.match(
+    hero,
+    /contents lg:col-start-1 lg:row-start-1 lg:block lg:self-center/,
+  );
+  assert.match(hero, /sm:flex lg:row-start-2 lg:mt-0/);
+  const carousel = fs.readFileSync(
+    new URL("../src/components/FeaturedCarousel.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(carousel, /py-24 sm:py-32 lg:pt-8/);
 });
 
 test("orbit and satellite tap targets fit at representative viewport widths", () => {
